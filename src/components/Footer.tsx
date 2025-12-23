@@ -12,11 +12,11 @@ const Footer = () => {
   ];
 
   const quickLinks = [
-    { label: "About Us", href: "#about" },
-    { label: "Services", href: "#services" },
-    { label: "Projects", href: "#projects" },
+    { label: "About Us", href: "/about" },
+    { label: "Services", href: "/#services" },
+    { label: "Projects", href: "/#projects" },
     { label: "Careers", href: "#" },
-    { label: "Contact", href: "#contact" },
+    { label: "Contact", href: "/contact" },
   ];
 
   const socialLinks = [

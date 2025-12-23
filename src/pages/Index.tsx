@@ -2,7 +2,6 @@ import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Services from "@/components/Services";
-import About from "@/components/About";
 import Projects from "@/components/Projects";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
@@ -14,9 +13,9 @@ const Index = () => {
         <title>TRANSTEG LIFECYCLE PVT. LTD | Telecom, Electricity & City Gas Infrastructure</title>
         <meta 
           name="description" 
-          content="TRANSTEG LIFECYCLE PVT. LTD - India's leading infrastructure company specializing in telecom, electricity distribution, and city gas networks. 500+ projects across 20+ states." 
+          content="TRANSTEG LIFECYCLE PVT. LTD - India's first TEG aggregation platform connecting utility companies with verified vendors for telecom, electricity, and city gas infrastructure." 
         />
-        <meta name="keywords" content="telecom infrastructure, electricity distribution, city gas, India, TRANSTEG, tower installation, smart grid, pipeline network" />
+        <meta name="keywords" content="TEG platform, telecom infrastructure, electricity distribution, city gas, India, TRANSTEG, aggregation platform, utility vendors" />
       </Helmet>
       
       <div className="min-h-screen bg-background">
@@ -24,7 +23,6 @@ const Index = () => {
         <main>
           <Hero />
           <Services />
-          <About />
           <Projects />
           <Contact />
         </main>
