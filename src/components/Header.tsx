@@ -1,15 +1,23 @@
 import { useState } from "react";
-import { Menu, X, Phone, Mail } from "lucide-react";
+import { Menu, X, Phone, Mail, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/transteg-logo.png";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isPlatformOpen, setIsPlatformOpen] = useState(false);
 
   const navLinks = [
     { label: "Home", href: "/" },
     { label: "About", href: "/about" },
+  ];
+
+  const platformLinks = [
     { label: "T-TEG Platform", href: "/t-teg-platform" },
+    { label: "T-TEG Details", href: "/t-teg-details" },
+  ];
+
+  const otherLinks = [
     { label: "Services", href: "/#services" },
     { label: "Projects", href: "/#projects" },
     { label: "Contact", href: "/contact" },
@@ -40,13 +48,49 @@ const Header = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
-          <a href="#home" className="flex items-center">
+          <a href="/" className="flex items-center">
             <img src={logo} alt="TRANSTEG LIFECYCLE PVT. LTD" className="h-12 md:h-14" />
           </a>
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-8">
             {navLinks.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                className="text-foreground/80 hover:text-primary font-medium transition-colors relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all hover:after:w-full"
+              >
+                {link.label}
+              </a>
+            ))}
+            
+            {/* T-TEG Platform Dropdown */}
+            <div 
+              className="relative"
+              onMouseEnter={() => setIsPlatformOpen(true)}
+              onMouseLeave={() => setIsPlatformOpen(false)}
+            >
+              <button className="flex items-center gap-1 text-foreground/80 hover:text-primary font-medium transition-colors">
+                T-TEG Platform
+                <ChevronDown className={`w-4 h-4 transition-transform ${isPlatformOpen ? 'rotate-180' : ''}`} />
+              </button>
+              
+              {isPlatformOpen && (
+                <div className="absolute top-full left-0 mt-2 w-48 bg-card border border-border rounded-lg shadow-elevated py-2 animate-fade-in">
+                  {platformLinks.map((link) => (
+                    <a
+                      key={link.label}
+                      href={link.href}
+                      className="block px-4 py-2 text-foreground/80 hover:text-primary hover:bg-muted/50 transition-colors"
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {otherLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
@@ -77,8 +121,44 @@ const Header = () => {
         {/* Mobile Navigation */}
         {isMenuOpen && (
           <nav className="lg:hidden py-4 border-t border-border animate-fade-in">
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-2">
               {navLinks.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  className="text-foreground/80 hover:text-primary font-medium transition-colors py-2"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  {link.label}
+                </a>
+              ))}
+              
+              {/* Mobile Platform Dropdown */}
+              <div>
+                <button 
+                  onClick={() => setIsPlatformOpen(!isPlatformOpen)}
+                  className="flex items-center justify-between w-full text-foreground/80 hover:text-primary font-medium transition-colors py-2"
+                >
+                  T-TEG Platform
+                  <ChevronDown className={`w-4 h-4 transition-transform ${isPlatformOpen ? 'rotate-180' : ''}`} />
+                </button>
+                {isPlatformOpen && (
+                  <div className="pl-4 space-y-1">
+                    {platformLinks.map((link) => (
+                      <a
+                        key={link.label}
+                        href={link.href}
+                        className="block text-foreground/70 hover:text-primary transition-colors py-2 text-sm"
+                        onClick={() => setIsMenuOpen(false)}
+                      >
+                        {link.label}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {otherLinks.map((link) => (
                 <a
                   key={link.label}
                   href={link.href}
