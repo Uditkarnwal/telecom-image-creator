@@ -163,6 +163,13 @@ const Header = () => {
             <DesktopDropdown name="projects" label="Projects" links={projectsLinks} width="w-60" />
 
             <a
+              href="/#gallery"
+              className="text-foreground/80 hover:text-primary font-medium transition-colors relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all hover:after:w-full"
+            >
+              Gallery
+            </a>
+
+            <a
               href="/use-cases"
               className="text-foreground/80 hover:text-primary font-medium transition-colors relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all hover:after:w-full"
             >
@@ -210,6 +217,14 @@ const Header = () => {
               <MobileDropdown name="platform" label="T-TEG Platform" links={platformLinks} />
               <MobileDropdown name="services" label="Services" links={servicesLinks} />
               <MobileDropdown name="projects" label="Projects" links={projectsLinks} />
+
+              <a
+                href="/#gallery"
+                className="text-foreground/80 hover:text-primary font-medium transition-colors py-2"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Gallery
+              </a>
 
               <a
                 href="/use-cases"
