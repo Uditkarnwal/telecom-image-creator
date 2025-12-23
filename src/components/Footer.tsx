@@ -1,5 +1,5 @@
 import { Radio, Zap, Flame, Linkedin, Twitter, Facebook, Instagram } from "lucide-react";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/transteg-logo.png";
 
 const Footer = () => {
   const services = [
