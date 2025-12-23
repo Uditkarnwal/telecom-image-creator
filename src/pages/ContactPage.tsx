@@ -14,7 +14,7 @@ const contactInfo = [
   {
     icon: Phone,
     title: "Phone",
-    details: ["+91 98765 43210", "+91 11 2345 6789"],
+    details: ["+91 99103 76192", "+91 11 2345 6789"],
   },
   {
     icon: Mail,
@@ -131,7 +131,7 @@ const ContactPage = () => {
                       value={formData.phone}
                       onChange={handleChange}
                       className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"
-                      placeholder="+91 98765 43210"
+                      placeholder="+91 99103 76192"
                     />
                   </div>
                   <div>
