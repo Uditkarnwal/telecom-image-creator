@@ -28,7 +28,6 @@ const Header = () => {
   const projectsLinks = [
     { label: "All Projects", href: "/#projects" },
     { label: "C-SIP (Shared Infrastructure)", href: "/csip" },
-    { label: "Use Cases", href: "/use-cases" },
   ];
 
   return (
@@ -174,6 +173,13 @@ const Header = () => {
             </div>
 
             <a
+              href="/use-cases"
+              className="text-foreground/80 hover:text-primary font-medium transition-colors relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all hover:after:w-full"
+            >
+              Use Cases
+            </a>
+
+            <a
               href="/contact"
               className="text-foreground/80 hover:text-primary font-medium transition-colors relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all hover:after:w-full"
             >
@@ -309,6 +315,14 @@ const Header = () => {
                   </div>
                 )}
               </div>
+
+              <a
+                href="/use-cases"
+                className="text-foreground/80 hover:text-primary font-medium transition-colors py-2"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Use Cases
+              </a>
 
               <a
                 href="/contact"
