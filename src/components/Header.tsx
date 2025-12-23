@@ -9,6 +9,7 @@ const Header = () => {
   const navLinks = [
     { label: "Home", href: "/" },
     { label: "About", href: "/about" },
+    { label: "T-TEG Platform", href: "/t-teg-platform" },
     { label: "Services", href: "/#services" },
     { label: "Projects", href: "/#projects" },
     { label: "Contact", href: "/contact" },
