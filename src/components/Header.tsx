@@ -28,6 +28,7 @@ const Header = () => {
   const projectsLinks = [
     { label: "All Projects", href: "/#projects" },
     { label: "C-SIP (Shared Infrastructure)", href: "/csip" },
+    { label: "Use Cases", href: "/use-cases" },
   ];
 
   return (
