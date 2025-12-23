@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
+import BrandLogo from "@/components/BrandLogo";
 
 const contactInfo = [
   {
@@ -61,9 +62,8 @@ const ContactPage = () => {
       {/* Header */}
       <header className="bg-background border-b border-border sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-3">
-            <img src="/logo.png" alt="TRANSTEG Logo" className="h-10 w-auto" />
-            <span className="font-bold text-lg text-foreground">TRANSTEG</span>
+          <Link to="/" className="flex items-center">
+            <BrandLogo className="h-10 w-auto object-contain" />
           </Link>
           <Link to="/">
             <Button variant="outline" size="sm">
