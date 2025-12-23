@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Menu, X, Phone, Mail, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import logo from "@/assets/transteg-logo.png";
+import BrandLogo from "@/components/BrandLogo";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -56,7 +56,7 @@ const Header = () => {
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <a href="/" className="flex items-center">
-            <img src={logo} alt="TRANSTEG LIFECYCLE PVT. LTD" className="h-12 md:h-14" />
+            <BrandLogo className="h-12 md:h-14 w-auto object-contain" />
           </a>
 
           {/* Desktop Navigation */}

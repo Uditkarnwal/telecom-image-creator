@@ -1,5 +1,5 @@
 import { Radio, Zap, Flame, Linkedin, Twitter, Facebook, Instagram } from "lucide-react";
-import logo from "@/assets/transteg-logo.png";
+import BrandLogo from "@/components/BrandLogo";
 
 const Footer = () => {
   const services = [
@@ -33,7 +33,7 @@ const Footer = () => {
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Company Info */}
           <div className="lg:col-span-1">
-            <img src={logo} alt="TRANSTEG LIFECYCLE PVT. LTD" className="h-12 mb-6 brightness-0 invert" />
+            <BrandLogo className="h-12 mb-6 w-auto object-contain" />
             <p className="text-background/70 mb-6">
               Transforming India's infrastructure through innovative solutions in telecom, 
               electricity, and city gas distribution.
