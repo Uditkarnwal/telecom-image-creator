@@ -5,6 +5,7 @@ import Hero from "@/components/Hero";
 import Services from "@/components/Services";
 import Projects from "@/components/Projects";
 import Contact from "@/components/Contact";
+import TEGButton from "@/components/TEGButton";
 import Footer from "@/components/Footer";
 import WhatsAppForm from "@/components/WhatsAppForm";
 
@@ -28,6 +29,7 @@ const Index = () => {
           <Services />
           <Projects />
           <Contact />
+          <TEGButton />
         </main>
         <Footer />
         <WhatsAppForm />

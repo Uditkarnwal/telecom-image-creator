@@ -16,6 +16,7 @@ import ContactPage from "./pages/ContactPage";
 import GalleryPage from "./pages/GalleryPage";
 import AdminAuth from "./pages/AdminAuth";
 import AdminDashboard from "./pages/AdminDashboard";
+import TEGPage from "./pages/TEGPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -40,6 +41,7 @@ const App = () => (
             <Route path="/gallery" element={<GalleryPage />} />
             <Route path="/admin" element={<AdminAuth />} />
             <Route path="/admin-dashboard" element={<AdminDashboard />} />
+            <Route path="/teg-app" element={<TEGPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
