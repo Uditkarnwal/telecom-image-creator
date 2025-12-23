@@ -17,6 +17,7 @@ import {
   Award,
   Briefcase
 } from "lucide-react";
+import ceoImage from "@/assets/ceo-anuj-kumar.png";
 
 const AboutPage = () => {
   const leadershipHighlights = [
@@ -162,23 +163,31 @@ const AboutPage = () => {
                   </div>
                 </div>
 
-                <div className="bg-background p-8 rounded-2xl shadow-card border border-border">
-                  <div className="grid grid-cols-2 gap-6">
-                    <div className="text-center p-6 bg-primary/5 rounded-xl">
-                      <div className="text-4xl font-bold text-primary">25+</div>
-                      <div className="text-sm text-muted-foreground mt-2">Years Experience</div>
+                {/* CEO Image Section */}
+                <div className="flex flex-col items-center gap-6">
+                  <div className="relative">
+                    <div className="w-72 h-72 md:w-80 md:h-80 rounded-2xl overflow-hidden shadow-elevated border-4 border-primary/20">
+                      <img 
+                        src={ceoImage} 
+                        alt="Anuj Kumar - CEO, TRANSTEG" 
+                        className="w-full h-full object-cover object-top"
+                      />
                     </div>
-                    <div className="text-center p-6 bg-secondary/5 rounded-xl">
-                      <div className="text-4xl font-bold text-secondary">5G+</div>
-                      <div className="text-sm text-muted-foreground mt-2">Technology Expertise</div>
+                    <div className="absolute -bottom-4 -right-4 bg-primary text-primary-foreground px-6 py-3 rounded-xl shadow-card">
+                      <div className="text-lg font-bold">Anuj Kumar</div>
+                      <div className="text-sm opacity-90">CEO & Founder</div>
                     </div>
-                    <div className="text-center p-6 bg-accent/5 rounded-xl">
-                      <div className="text-4xl font-bold text-accent">5+</div>
-                      <div className="text-sm text-muted-foreground mt-2">Major Corporations</div>
+                  </div>
+                  
+                  {/* Stats Grid */}
+                  <div className="grid grid-cols-2 gap-4 mt-8 w-full max-w-sm">
+                    <div className="text-center p-4 bg-background rounded-xl border border-border">
+                      <div className="text-3xl font-bold text-primary">25+</div>
+                      <div className="text-xs text-muted-foreground mt-1">Years Experience</div>
                     </div>
-                    <div className="text-center p-6 bg-primary/5 rounded-xl">
-                      <div className="text-4xl font-bold text-primary">Pan</div>
-                      <div className="text-sm text-muted-foreground mt-2">India Presence</div>
+                    <div className="text-center p-4 bg-background rounded-xl border border-border">
+                      <div className="text-3xl font-bold text-secondary">5G+</div>
+                      <div className="text-xs text-muted-foreground mt-1">Tech Expertise</div>
                     </div>
                   </div>
                 </div>
