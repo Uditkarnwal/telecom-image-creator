@@ -9,6 +9,7 @@ import AboutPage from "./pages/AboutPage";
 import BharatNetPage from "./pages/BharatNetPage";
 import TTEGPlatformPage from "./pages/TTEGPlatformPage";
 import TTEGDetailsPage from "./pages/TTEGDetailsPage";
+import TEGExpertAnalysisPage from "./pages/TEGExpertAnalysisPage";
 import ContactPage from "./pages/ContactPage";
 import NotFound from "./pages/NotFound";
 
@@ -27,6 +28,7 @@ const App = () => (
             <Route path="/about-bharatnet" element={<BharatNetPage />} />
             <Route path="/t-teg-platform" element={<TTEGPlatformPage />} />
             <Route path="/t-teg-details" element={<TTEGDetailsPage />} />
+            <Route path="/teg-expert-analysis" element={<TEGExpertAnalysisPage />} />
             <Route path="/contact" element={<ContactPage />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
