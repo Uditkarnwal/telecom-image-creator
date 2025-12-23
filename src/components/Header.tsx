@@ -7,6 +7,7 @@ const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isPlatformOpen, setIsPlatformOpen] = useState(false);
   const [isAboutOpen, setIsAboutOpen] = useState(false);
+  const [isServicesOpen, setIsServicesOpen] = useState(false);
 
   const aboutLinks = [
     { label: "About Us", href: "/about" },
@@ -18,10 +19,9 @@ const Header = () => {
     { label: "T-TEG Details", href: "/t-teg-details" },
   ];
 
-  const otherLinks = [
-    { label: "Services", href: "/#services" },
-    { label: "Projects", href: "/#projects" },
-    { label: "Contact", href: "/contact" },
+  const servicesLinks = [
+    { label: "All Services", href: "/#services" },
+    { label: "TEG Expert Analysis", href: "/teg-expert-analysis" },
   ];
 
   return (
@@ -114,15 +114,45 @@ const Header = () => {
               )}
             </div>
 
-            {otherLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                className="text-foreground/80 hover:text-primary font-medium transition-colors relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all hover:after:w-full"
-              >
-                {link.label}
-              </a>
-            ))}
+            {/* Services Dropdown */}
+            <div 
+              className="relative"
+              onMouseEnter={() => setIsServicesOpen(true)}
+              onMouseLeave={() => setIsServicesOpen(false)}
+            >
+              <button className="flex items-center gap-1 text-foreground/80 hover:text-primary font-medium transition-colors">
+                Services
+                <ChevronDown className={`w-4 h-4 transition-transform ${isServicesOpen ? 'rotate-180' : ''}`} />
+              </button>
+              
+              {isServicesOpen && (
+                <div className="absolute top-full left-0 mt-2 w-52 bg-card border border-border rounded-lg shadow-elevated py-2 animate-fade-in">
+                  {servicesLinks.map((link) => (
+                    <a
+                      key={link.label}
+                      href={link.href}
+                      className="block px-4 py-2 text-foreground/80 hover:text-primary hover:bg-muted/50 transition-colors"
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <a
+              href="/#projects"
+              className="text-foreground/80 hover:text-primary font-medium transition-colors relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all hover:after:w-full"
+            >
+              Projects
+            </a>
+
+            <a
+              href="/contact"
+              className="text-foreground/80 hover:text-primary font-medium transition-colors relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all hover:after:w-full"
+            >
+              Contact
+            </a>
           </nav>
 
           {/* CTA Button */}
@@ -204,16 +234,47 @@ const Header = () => {
                 )}
               </div>
 
-              {otherLinks.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  className="text-foreground/80 hover:text-primary font-medium transition-colors py-2"
-                  onClick={() => setIsMenuOpen(false)}
+              {/* Mobile Services Dropdown */}
+              <div>
+                <button 
+                  onClick={() => setIsServicesOpen(!isServicesOpen)}
+                  className="flex items-center justify-between w-full text-foreground/80 hover:text-primary font-medium transition-colors py-2"
                 >
-                  {link.label}
-                </a>
-              ))}
+                  Services
+                  <ChevronDown className={`w-4 h-4 transition-transform ${isServicesOpen ? 'rotate-180' : ''}`} />
+                </button>
+                {isServicesOpen && (
+                  <div className="pl-4 space-y-1">
+                    {servicesLinks.map((link) => (
+                      <a
+                        key={link.label}
+                        href={link.href}
+                        className="block text-foreground/70 hover:text-primary transition-colors py-2 text-sm"
+                        onClick={() => setIsMenuOpen(false)}
+                      >
+                        {link.label}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <a
+                href="/#projects"
+                className="text-foreground/80 hover:text-primary font-medium transition-colors py-2"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Projects
+              </a>
+
+              <a
+                href="/contact"
+                className="text-foreground/80 hover:text-primary font-medium transition-colors py-2"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Contact
+              </a>
+
               <Button variant="hero" className="mt-2">
                 Get Quote
               </Button>
