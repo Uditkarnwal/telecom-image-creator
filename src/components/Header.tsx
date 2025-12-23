@@ -163,7 +163,7 @@ const Header = () => {
             <DesktopDropdown name="projects" label="Projects" links={projectsLinks} width="w-60" />
 
             <a
-              href="/#gallery"
+              href="/gallery"
               className="text-foreground/80 hover:text-primary font-medium transition-colors relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all hover:after:w-full"
             >
               Gallery
@@ -219,7 +219,7 @@ const Header = () => {
               <MobileDropdown name="projects" label="Projects" links={projectsLinks} />
 
               <a
-                href="/#gallery"
+                href="/gallery"
                 className="text-foreground/80 hover:text-primary font-medium transition-colors py-2"
                 onClick={() => setIsMenuOpen(false)}
               >

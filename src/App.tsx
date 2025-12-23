@@ -13,6 +13,7 @@ import TEGExpertAnalysisPage from "./pages/TEGExpertAnalysisPage";
 import CSIPPage from "./pages/CSIPPage";
 import UseCasesPage from "./pages/UseCasesPage";
 import ContactPage from "./pages/ContactPage";
+import GalleryPage from "./pages/GalleryPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -34,6 +35,7 @@ const App = () => (
             <Route path="/csip" element={<CSIPPage />} />
             <Route path="/use-cases" element={<UseCasesPage />} />
             <Route path="/contact" element={<ContactPage />} />
+            <Route path="/gallery" element={<GalleryPage />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
