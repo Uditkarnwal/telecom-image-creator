@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import Index from "./pages/Index";
 import AboutPage from "./pages/AboutPage";
+import BharatNetPage from "./pages/BharatNetPage";
 import TTEGPlatformPage from "./pages/TTEGPlatformPage";
 import TTEGDetailsPage from "./pages/TTEGDetailsPage";
 import ContactPage from "./pages/ContactPage";
@@ -23,6 +24,7 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/about" element={<AboutPage />} />
+            <Route path="/about-bharatnet" element={<BharatNetPage />} />
             <Route path="/t-teg-platform" element={<TTEGPlatformPage />} />
             <Route path="/t-teg-details" element={<TTEGDetailsPage />} />
             <Route path="/contact" element={<ContactPage />} />

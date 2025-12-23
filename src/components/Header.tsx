@@ -6,10 +6,11 @@ import logo from "@/assets/transteg-logo.png";
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isPlatformOpen, setIsPlatformOpen] = useState(false);
+  const [isAboutOpen, setIsAboutOpen] = useState(false);
 
-  const navLinks = [
-    { label: "Home", href: "/" },
-    { label: "About", href: "/about" },
+  const aboutLinks = [
+    { label: "About Us", href: "/about" },
+    { label: "About BharatNet", href: "/about-bharatnet" },
   ];
 
   const platformLinks = [
@@ -54,15 +55,38 @@ const Header = () => {
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                className="text-foreground/80 hover:text-primary font-medium transition-colors relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all hover:after:w-full"
-              >
-                {link.label}
-              </a>
-            ))}
+            <a
+              href="/"
+              className="text-foreground/80 hover:text-primary font-medium transition-colors relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all hover:after:w-full"
+            >
+              Home
+            </a>
+            
+            {/* About Dropdown */}
+            <div 
+              className="relative"
+              onMouseEnter={() => setIsAboutOpen(true)}
+              onMouseLeave={() => setIsAboutOpen(false)}
+            >
+              <button className="flex items-center gap-1 text-foreground/80 hover:text-primary font-medium transition-colors">
+                About
+                <ChevronDown className={`w-4 h-4 transition-transform ${isAboutOpen ? 'rotate-180' : ''}`} />
+              </button>
+              
+              {isAboutOpen && (
+                <div className="absolute top-full left-0 mt-2 w-48 bg-card border border-border rounded-lg shadow-elevated py-2 animate-fade-in">
+                  {aboutLinks.map((link) => (
+                    <a
+                      key={link.label}
+                      href={link.href}
+                      className="block px-4 py-2 text-foreground/80 hover:text-primary hover:bg-muted/50 transition-colors"
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
             
             {/* T-TEG Platform Dropdown */}
             <div 
@@ -122,16 +146,38 @@ const Header = () => {
         {isMenuOpen && (
           <nav className="lg:hidden py-4 border-t border-border animate-fade-in">
             <div className="flex flex-col gap-2">
-              {navLinks.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  className="text-foreground/80 hover:text-primary font-medium transition-colors py-2"
-                  onClick={() => setIsMenuOpen(false)}
+              <a
+                href="/"
+                className="text-foreground/80 hover:text-primary font-medium transition-colors py-2"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Home
+              </a>
+              
+              {/* Mobile About Dropdown */}
+              <div>
+                <button 
+                  onClick={() => setIsAboutOpen(!isAboutOpen)}
+                  className="flex items-center justify-between w-full text-foreground/80 hover:text-primary font-medium transition-colors py-2"
                 >
-                  {link.label}
-                </a>
-              ))}
+                  About
+                  <ChevronDown className={`w-4 h-4 transition-transform ${isAboutOpen ? 'rotate-180' : ''}`} />
+                </button>
+                {isAboutOpen && (
+                  <div className="pl-4 space-y-1">
+                    {aboutLinks.map((link) => (
+                      <a
+                        key={link.label}
+                        href={link.href}
+                        className="block text-foreground/70 hover:text-primary transition-colors py-2 text-sm"
+                        onClick={() => setIsMenuOpen(false)}
+                      >
+                        {link.label}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
               
               {/* Mobile Platform Dropdown */}
               <div>
