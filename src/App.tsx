@@ -7,6 +7,7 @@ import { HelmetProvider } from "react-helmet-async";
 import Index from "./pages/Index";
 import AboutPage from "./pages/AboutPage";
 import TTEGPlatformPage from "./pages/TTEGPlatformPage";
+import TTEGDetailsPage from "./pages/TTEGDetailsPage";
 import ContactPage from "./pages/ContactPage";
 import NotFound from "./pages/NotFound";
 
@@ -23,6 +24,7 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/t-teg-platform" element={<TTEGPlatformPage />} />
+            <Route path="/t-teg-details" element={<TTEGDetailsPage />} />
             <Route path="/contact" element={<ContactPage />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
