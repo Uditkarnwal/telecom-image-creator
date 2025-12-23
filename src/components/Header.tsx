@@ -8,6 +8,7 @@ const Header = () => {
   const [isPlatformOpen, setIsPlatformOpen] = useState(false);
   const [isAboutOpen, setIsAboutOpen] = useState(false);
   const [isServicesOpen, setIsServicesOpen] = useState(false);
+  const [isProjectsOpen, setIsProjectsOpen] = useState(false);
 
   const aboutLinks = [
     { label: "About Us", href: "/about" },
@@ -22,6 +23,11 @@ const Header = () => {
   const servicesLinks = [
     { label: "All Services", href: "/#services" },
     { label: "TEG Expert Analysis", href: "/teg-expert-analysis" },
+  ];
+
+  const projectsLinks = [
+    { label: "All Projects", href: "/#projects" },
+    { label: "C-SIP (Shared Infrastructure)", href: "/csip" },
   ];
 
   return (
@@ -140,12 +146,31 @@ const Header = () => {
               )}
             </div>
 
-            <a
-              href="/#projects"
-              className="text-foreground/80 hover:text-primary font-medium transition-colors relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all hover:after:w-full"
+            {/* Projects Dropdown */}
+            <div 
+              className="relative"
+              onMouseEnter={() => setIsProjectsOpen(true)}
+              onMouseLeave={() => setIsProjectsOpen(false)}
             >
-              Projects
-            </a>
+              <button className="flex items-center gap-1 text-foreground/80 hover:text-primary font-medium transition-colors">
+                Projects
+                <ChevronDown className={`w-4 h-4 transition-transform ${isProjectsOpen ? 'rotate-180' : ''}`} />
+              </button>
+              
+              {isProjectsOpen && (
+                <div className="absolute top-full left-0 mt-2 w-60 bg-card border border-border rounded-lg shadow-elevated py-2 animate-fade-in">
+                  {projectsLinks.map((link) => (
+                    <a
+                      key={link.label}
+                      href={link.href}
+                      className="block px-4 py-2 text-foreground/80 hover:text-primary hover:bg-muted/50 transition-colors"
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
 
             <a
               href="/contact"
@@ -259,13 +284,30 @@ const Header = () => {
                 )}
               </div>
 
-              <a
-                href="/#projects"
-                className="text-foreground/80 hover:text-primary font-medium transition-colors py-2"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Projects
-              </a>
+              {/* Mobile Projects Dropdown */}
+              <div>
+                <button 
+                  onClick={() => setIsProjectsOpen(!isProjectsOpen)}
+                  className="flex items-center justify-between w-full text-foreground/80 hover:text-primary font-medium transition-colors py-2"
+                >
+                  Projects
+                  <ChevronDown className={`w-4 h-4 transition-transform ${isProjectsOpen ? 'rotate-180' : ''}`} />
+                </button>
+                {isProjectsOpen && (
+                  <div className="pl-4 space-y-1">
+                    {projectsLinks.map((link) => (
+                      <a
+                        key={link.label}
+                        href={link.href}
+                        className="block text-foreground/70 hover:text-primary transition-colors py-2 text-sm"
+                        onClick={() => setIsMenuOpen(false)}
+                      >
+                        {link.label}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
 
               <a
                 href="/contact"
