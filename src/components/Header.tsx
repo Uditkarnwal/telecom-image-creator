@@ -1,14 +1,12 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Menu, X, Phone, Mail, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import BrandLogo from "@/components/BrandLogo";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isPlatformOpen, setIsPlatformOpen] = useState(false);
-  const [isAboutOpen, setIsAboutOpen] = useState(false);
-  const [isServicesOpen, setIsServicesOpen] = useState(false);
-  const [isProjectsOpen, setIsProjectsOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   const aboutLinks = [
     { label: "About Us", href: "/about" },
@@ -29,6 +27,97 @@ const Header = () => {
     { label: "All Projects", href: "/#projects" },
     { label: "C-SIP (Shared Infrastructure)", href: "/csip" },
   ];
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setOpenDropdown(null);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const toggleDropdown = (name: string) => {
+    setOpenDropdown(openDropdown === name ? null : name);
+  };
+
+  const DesktopDropdown = ({
+    name,
+    label,
+    links,
+    width = "w-48",
+  }: {
+    name: string;
+    label: string;
+    links: { label: string; href: string }[];
+    width?: string;
+  }) => (
+    <div className="relative">
+      <button
+        onClick={() => toggleDropdown(name)}
+        className="flex items-center gap-1 text-foreground/80 hover:text-primary font-medium transition-colors"
+      >
+        {label}
+        <ChevronDown
+          className={`w-4 h-4 transition-transform ${openDropdown === name ? "rotate-180" : ""}`}
+        />
+      </button>
+
+      {openDropdown === name && (
+        <div className={`absolute top-full left-0 mt-2 ${width} bg-card border border-border rounded-lg shadow-elevated py-2 animate-fade-in z-50`}>
+          {links.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              className="block px-4 py-2 text-foreground/80 hover:text-primary hover:bg-muted/50 transition-colors"
+              onClick={() => setOpenDropdown(null)}
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+
+  const MobileDropdown = ({
+    name,
+    label,
+    links,
+  }: {
+    name: string;
+    label: string;
+    links: { label: string; href: string }[];
+  }) => (
+    <div>
+      <button
+        onClick={() => toggleDropdown(name)}
+        className="flex items-center justify-between w-full text-foreground/80 hover:text-primary font-medium transition-colors py-2"
+      >
+        {label}
+        <ChevronDown
+          className={`w-4 h-4 transition-transform ${openDropdown === name ? "rotate-180" : ""}`}
+        />
+      </button>
+      {openDropdown === name && (
+        <div className="pl-4 space-y-1">
+          {links.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              className="block text-foreground/70 hover:text-primary transition-colors py-2 text-sm"
+              onClick={() => setIsMenuOpen(false)}
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  );
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-md border-b border-border">
@@ -52,7 +141,7 @@ const Header = () => {
       </div>
 
       {/* Main navigation */}
-      <div className="container mx-auto px-4">
+      <div className="container mx-auto px-4" ref={dropdownRef}>
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <a href="/" className="flex items-center">
@@ -67,110 +156,11 @@ const Header = () => {
             >
               Home
             </a>
-            
-            {/* About Dropdown */}
-            <div 
-              className="relative"
-              onMouseEnter={() => setIsAboutOpen(true)}
-              onMouseLeave={() => setIsAboutOpen(false)}
-            >
-              <button className="flex items-center gap-1 text-foreground/80 hover:text-primary font-medium transition-colors">
-                About
-                <ChevronDown className={`w-4 h-4 transition-transform ${isAboutOpen ? 'rotate-180' : ''}`} />
-              </button>
-              
-              {isAboutOpen && (
-                <div className="absolute top-full left-0 mt-2 w-48 bg-card border border-border rounded-lg shadow-elevated py-2 animate-fade-in">
-                  {aboutLinks.map((link) => (
-                    <a
-                      key={link.label}
-                      href={link.href}
-                      className="block px-4 py-2 text-foreground/80 hover:text-primary hover:bg-muted/50 transition-colors"
-                    >
-                      {link.label}
-                    </a>
-                  ))}
-                </div>
-              )}
-            </div>
-            
-            {/* T-TEG Platform Dropdown */}
-            <div 
-              className="relative"
-              onMouseEnter={() => setIsPlatformOpen(true)}
-              onMouseLeave={() => setIsPlatformOpen(false)}
-            >
-              <button className="flex items-center gap-1 text-foreground/80 hover:text-primary font-medium transition-colors">
-                T-TEG Platform
-                <ChevronDown className={`w-4 h-4 transition-transform ${isPlatformOpen ? 'rotate-180' : ''}`} />
-              </button>
-              
-              {isPlatformOpen && (
-                <div className="absolute top-full left-0 mt-2 w-48 bg-card border border-border rounded-lg shadow-elevated py-2 animate-fade-in">
-                  {platformLinks.map((link) => (
-                    <a
-                      key={link.label}
-                      href={link.href}
-                      className="block px-4 py-2 text-foreground/80 hover:text-primary hover:bg-muted/50 transition-colors"
-                    >
-                      {link.label}
-                    </a>
-                  ))}
-                </div>
-              )}
-            </div>
 
-            {/* Services Dropdown */}
-            <div 
-              className="relative"
-              onMouseEnter={() => setIsServicesOpen(true)}
-              onMouseLeave={() => setIsServicesOpen(false)}
-            >
-              <button className="flex items-center gap-1 text-foreground/80 hover:text-primary font-medium transition-colors">
-                Services
-                <ChevronDown className={`w-4 h-4 transition-transform ${isServicesOpen ? 'rotate-180' : ''}`} />
-              </button>
-              
-              {isServicesOpen && (
-                <div className="absolute top-full left-0 mt-2 w-52 bg-card border border-border rounded-lg shadow-elevated py-2 animate-fade-in">
-                  {servicesLinks.map((link) => (
-                    <a
-                      key={link.label}
-                      href={link.href}
-                      className="block px-4 py-2 text-foreground/80 hover:text-primary hover:bg-muted/50 transition-colors"
-                    >
-                      {link.label}
-                    </a>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* Projects Dropdown */}
-            <div 
-              className="relative"
-              onMouseEnter={() => setIsProjectsOpen(true)}
-              onMouseLeave={() => setIsProjectsOpen(false)}
-            >
-              <button className="flex items-center gap-1 text-foreground/80 hover:text-primary font-medium transition-colors">
-                Projects
-                <ChevronDown className={`w-4 h-4 transition-transform ${isProjectsOpen ? 'rotate-180' : ''}`} />
-              </button>
-              
-              {isProjectsOpen && (
-                <div className="absolute top-full left-0 mt-2 w-60 bg-card border border-border rounded-lg shadow-elevated py-2 animate-fade-in">
-                  {projectsLinks.map((link) => (
-                    <a
-                      key={link.label}
-                      href={link.href}
-                      className="block px-4 py-2 text-foreground/80 hover:text-primary hover:bg-muted/50 transition-colors"
-                    >
-                      {link.label}
-                    </a>
-                  ))}
-                </div>
-              )}
-            </div>
+            <DesktopDropdown name="about" label="About" links={aboutLinks} />
+            <DesktopDropdown name="platform" label="T-TEG Platform" links={platformLinks} />
+            <DesktopDropdown name="services" label="Services" links={servicesLinks} width="w-52" />
+            <DesktopDropdown name="projects" label="Projects" links={projectsLinks} width="w-60" />
 
             <a
               href="/use-cases"
@@ -215,106 +205,11 @@ const Header = () => {
               >
                 Home
               </a>
-              
-              {/* Mobile About Dropdown */}
-              <div>
-                <button 
-                  onClick={() => setIsAboutOpen(!isAboutOpen)}
-                  className="flex items-center justify-between w-full text-foreground/80 hover:text-primary font-medium transition-colors py-2"
-                >
-                  About
-                  <ChevronDown className={`w-4 h-4 transition-transform ${isAboutOpen ? 'rotate-180' : ''}`} />
-                </button>
-                {isAboutOpen && (
-                  <div className="pl-4 space-y-1">
-                    {aboutLinks.map((link) => (
-                      <a
-                        key={link.label}
-                        href={link.href}
-                        className="block text-foreground/70 hover:text-primary transition-colors py-2 text-sm"
-                        onClick={() => setIsMenuOpen(false)}
-                      >
-                        {link.label}
-                      </a>
-                    ))}
-                  </div>
-                )}
-              </div>
-              
-              {/* Mobile Platform Dropdown */}
-              <div>
-                <button 
-                  onClick={() => setIsPlatformOpen(!isPlatformOpen)}
-                  className="flex items-center justify-between w-full text-foreground/80 hover:text-primary font-medium transition-colors py-2"
-                >
-                  T-TEG Platform
-                  <ChevronDown className={`w-4 h-4 transition-transform ${isPlatformOpen ? 'rotate-180' : ''}`} />
-                </button>
-                {isPlatformOpen && (
-                  <div className="pl-4 space-y-1">
-                    {platformLinks.map((link) => (
-                      <a
-                        key={link.label}
-                        href={link.href}
-                        className="block text-foreground/70 hover:text-primary transition-colors py-2 text-sm"
-                        onClick={() => setIsMenuOpen(false)}
-                      >
-                        {link.label}
-                      </a>
-                    ))}
-                  </div>
-                )}
-              </div>
 
-              {/* Mobile Services Dropdown */}
-              <div>
-                <button 
-                  onClick={() => setIsServicesOpen(!isServicesOpen)}
-                  className="flex items-center justify-between w-full text-foreground/80 hover:text-primary font-medium transition-colors py-2"
-                >
-                  Services
-                  <ChevronDown className={`w-4 h-4 transition-transform ${isServicesOpen ? 'rotate-180' : ''}`} />
-                </button>
-                {isServicesOpen && (
-                  <div className="pl-4 space-y-1">
-                    {servicesLinks.map((link) => (
-                      <a
-                        key={link.label}
-                        href={link.href}
-                        className="block text-foreground/70 hover:text-primary transition-colors py-2 text-sm"
-                        onClick={() => setIsMenuOpen(false)}
-                      >
-                        {link.label}
-                      </a>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              {/* Mobile Projects Dropdown */}
-              <div>
-                <button 
-                  onClick={() => setIsProjectsOpen(!isProjectsOpen)}
-                  className="flex items-center justify-between w-full text-foreground/80 hover:text-primary font-medium transition-colors py-2"
-                >
-                  Projects
-                  <ChevronDown className={`w-4 h-4 transition-transform ${isProjectsOpen ? 'rotate-180' : ''}`} />
-                </button>
-                {isProjectsOpen && (
-                  <div className="pl-4 space-y-1">
-                    {projectsLinks.map((link) => (
-                      <a
-                        key={link.label}
-                        href={link.href}
-                        className="block text-foreground/70 hover:text-primary transition-colors py-2 text-sm"
-                        onClick={() => setIsMenuOpen(false)}
-                      >
-                        {link.label}
-                      </a>
-                    ))}
-                  </div>
-                )}
-              </div>
+              <MobileDropdown name="about" label="About" links={aboutLinks} />
+              <MobileDropdown name="platform" label="T-TEG Platform" links={platformLinks} />
+              <MobileDropdown name="services" label="Services" links={servicesLinks} />
+              <MobileDropdown name="projects" label="Projects" links={projectsLinks} />
 
               <a
                 href="/use-cases"
