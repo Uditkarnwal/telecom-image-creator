@@ -129,9 +129,9 @@ const Header = () => {
               <Phone className="w-4 h-4" />
               <span className="hidden sm:inline">+91 99103 76192</span>
             </a>
-            <a href="mailto:info@transteg.com" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+            <a href="mailto:@gmail.com" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
               <Mail className="w-4 h-4" />
-              <span className="hidden sm:inline">info@transteg.com</span>
+              <span className="hidden sm:inline">@gmail.com</span>
             </a>
           </div>
           <div className="text-xs opacity-90">

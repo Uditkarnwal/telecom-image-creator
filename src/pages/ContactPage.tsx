@@ -20,7 +20,7 @@ const contactInfo = [
   {
     icon: Mail,
     title: "Email",
-    details: ["info@transteg.com", "projects@transteg.com"],
+    details: ["@gmail.com", "projects@transteg.com"],
   },
   {
     icon: Clock,
